@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>SPA Consumindo API</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            text-align:center;
+            padding:20px;
+        }
+
+        button{
+            padding:10px;
+            cursor:pointer;
+        }
+
+        .usuario{
+            border:1px solid #ccc;
+            margin:10px auto;
+            padding:10px;
+            width:300px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Lista de Usuários</h1>
+
+    <button id="btnBuscar">
+        Buscar Usuários
+    </button>
+
+    <div id="usuarios"></div>
+
+    <script>
+
+        const botao=document.getElementById("btnBuscar")
+
+        botao.addEventListener("click",buscarUsuarios)
+
+        async function buscarUsuarios(){
+
+            const resposta=await fetch("https://SUA_URL_DO_RENDER.onrender.com/usuarios")
+
+            const dados=await resposta.json()
+
+            const usuarios=document.getElementById("usuarios")
+
+            usuarios.innerHTML=""
+
+            dados.forEach(usuario=>{
+
+                usuarios.innerHTML+=`
+                    <div class="usuario">
+                        <h3>${usuario.nome}</h3>
+                        <p>Email: ${usuario.email}</p>
+                        <p>Telefone: ${usuario.telefone}</p>
+                    </div>
+                `
+            })
+
+        }
+
+    </script>
+
+</body>
+
+</html>
